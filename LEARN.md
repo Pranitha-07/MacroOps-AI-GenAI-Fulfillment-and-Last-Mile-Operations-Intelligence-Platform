@@ -176,3 +176,40 @@ Read it in order: data → KPIs → exceptions → model → RAG → copilot →
 1. *Why tiny hand-made data?* You know the right answer independently of the code.
 2. *What is not covered?* Visual layout, load, concurrent writes and a live Gemini call.
 3. *Did testing find a real bug?* Yes: the discrepancy question showed the scope section without the procedure steps.
+
+## Top 25 interview Q&A
+
+### Product and KPIs
+1. **What problem does it solve?** Operations teams see issues late and investigate by hand. It detects, explains, estimates risk and suggests actions in one place.
+2. **Define SLA breach rate.** Late delivered orders ÷ delivered orders. Cancelled and failed orders are excluded.
+3. **Why is it 89.7%?** The data is synthetic. In a real business I would check the promised-time logic first.
+4. **Which KPI would you act on first?** Slow picking and large baskets are the factors that differ most between late and on-time orders.
+5. **Why does average delay use only late orders?** Including zeros would hide how late the late ones are.
+
+### Data
+6. **What data-quality issues did you find?** Heavy class imbalance, delivery times that disagree between two files, only 3 stockouts, repeated employee ids, undated inventory and workforce.
+7. **How did you handle imbalance?** Reported ROC-AUC and specificity, and set the flag threshold at the base rate.
+8. **Why synthetic data is a limitation?** Patterns may be artificial, so results say nothing about a real business.
+
+### Machine learning
+9. **What is target leakage and how did you prevent it?** Using information only known after the outcome. I excluded delivery time, delay, status and the target, and used only past orders for workload.
+10. **Why two models?** They answer different moments: when the order arrives, and while it is being fulfilled.
+11. **Which algorithms?** Dummy baseline, logistic regression, random forest; the better ROC-AUC is kept (forest at order time, logistic in flight, by tiny margins).
+12. **What does ROC-AUC 0.61 mean?** Given one late and one on-time order, the model ranks the late one higher 61% of the time.
+13. **Precision is 93%. Is that good?** Not much: about 90% of orders are late anyway.
+14. **Is the probability reliable?** I did not use class weights, but I also did not run a calibration check, so I would not claim it.
+15. **What do feature importances show?** Basket size, promised window and order value matter most in the forest. Impurity importance favours numeric features with many values, so it is only a guide.
+
+### RAG and GenAI
+16. **Explain RAG.** Retrieve relevant text first, then answer from it, with the source shown.
+17. **Where is the "generation"?** In rule-based mode the answer is the retrieved text or a template. Gemini rewording is the optional generative step. I say this openly.
+18. **Why TF-IDF?** Offline, small, fast and explainable; weak with synonyms.
+19. **How do you limit hallucination?** Numbers come from pandas or SOPs, temperature 0, context-only prompt, and replies with new numbers are rejected.
+20. **How did you evaluate?** 30 questions with pandas ground truth and expected sources: 96.7% accuracy, 100% retrieval in top-3. They are proxy metrics on my own questions.
+
+### Design and trade-offs
+21. **Why regex routing rather than an LLM agent?** Predictable, testable, free and offline, at the cost of flexibility.
+22. **Why keep a human in the loop?** Recommendations come from simple rules and can be wrong; a person must approve.
+23. **Why CSV for the workflow log?** Enough for a demo. Production needs a database, locking and authentication.
+24. **How would you scale it?** Database or warehouse, scheduled scoring, an API layer, embeddings in a vector store, and monitoring for data drift.
+25. **What would you do next?** Collect traffic, weather and rider supply data, test with real users, and add authentication.
