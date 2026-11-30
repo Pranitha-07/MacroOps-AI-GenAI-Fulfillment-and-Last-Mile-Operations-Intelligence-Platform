@@ -1,0 +1,82 @@
+{
+  "pre_order": {
+    "chosen": "random_forest",
+    "threshold": 0.897,
+    "train_rows": 77959,
+    "test_rows": 19490,
+    "test_start": "2026-09-24 23:27:00",
+    "test_breach_rate": 0.898,
+    "scores": {
+      "baseline": {
+        "roc_auc": 0.5,
+        "precision": 0.898,
+        "recall": 1.0,
+        "specificity": 0.0
+      },
+      "logistic_regression": {
+        "roc_auc": 0.609,
+        "precision": 0.925,
+        "recall": 0.559,
+        "specificity": 0.603
+      },
+      "random_forest": {
+        "roc_auc": 0.612,
+        "precision": 0.926,
+        "recall": 0.529,
+        "specificity": 0.63
+      }
+    },
+    "feature_importances": {
+      "item_count": 0.332,
+      "promised_minutes": 0.255,
+      "order_value": 0.183,
+      "hour": 0.09,
+      "store_pending_tasks": 0.08,
+      "weekday": 0.029,
+      "store_load_last_hour": 0.024,
+      "store_stockout_rate": 0.007
+    }
+  },
+  "in_flight": {
+    "chosen": "logistic_regression",
+    "threshold": 0.897,
+    "train_rows": 19495,
+    "test_rows": 4874,
+    "test_start": "2026-09-24 23:58:00",
+    "test_breach_rate": 0.902,
+    "scores": {
+      "baseline": {
+        "roc_auc": 0.5,
+        "precision": 0.902,
+        "recall": 1.0,
+        "specificity": 0.0
+      },
+      "logistic_regression": {
+        "roc_auc": 0.618,
+        "precision": 0.929,
+        "recall": 0.567,
+        "specificity": 0.602
+      },
+      "random_forest": {
+        "roc_auc": 0.613,
+        "precision": 0.93,
+        "recall": 0.534,
+        "specificity": 0.631
+      }
+    },
+    "feature_importances": {
+      "promised_minutes": 0.193,
+      "item_count": 0.152,
+      "order_value": 0.14,
+      "pick_duration_minutes": 0.132,
+      "distance_km": 0.091,
+      "store_pending_tasks": 0.081,
+      "assignment_delay_minutes": 0.077,
+      "hour": 0.066,
+      "weekday": 0.033,
+      "store_load_last_hour": 0.029,
+      "items_missing": 0.004,
+      "store_stockout_rate": 0.003
+    }
+  }
+}
