@@ -126,6 +126,8 @@ All screenshots show synthetic data. Some are taken with a store filter applied.
 | Groundedness / hallucination rate | 100% / 0% (rule-based mode) |
 | Retrieval relevance (top-3) | 100% |
 | Tests | 30 passing |
+| UAT on the live app (single tester, the developer) | 8 of 8 scenarios passed; overall satisfaction 5 out of 5 |
+| Independent UAT with other users | Pending |
 
 Copilot figures are automated proxy metrics on questions written by the project author. See [evaluation](docs/GENAI_EVALUATION.md), [data validation](docs/DATA_VALIDATION.md), [testing](docs/TESTING_UAT.md), [business impact](docs/BUSINESS_IMPACT.md) and [deployment](docs/DEPLOYMENT.md).
 

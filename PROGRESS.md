@@ -11,3 +11,5 @@ README, LEARN (top-25 Q&A), BUSINESS_IMPACT, DEPLOYMENT, requirements.txt, .env.
 Pushed to origin/main. Screenshots added to docs/screenshots and README.
 ## Deployment (done)
 Live at https://macroops-ai-pranitha.streamlit.app/
+## UAT (single tester done)
+Developer ran 8 scenarios on the live app; independent users pending.
