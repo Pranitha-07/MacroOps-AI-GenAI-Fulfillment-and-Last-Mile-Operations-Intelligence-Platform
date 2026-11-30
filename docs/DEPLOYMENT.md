@@ -1,6 +1,8 @@
 # Deploy to Streamlit Community Cloud
 
-These steps have not been run yet; menu names may differ slightly.
+**Live app:** https://macroops-ai-pranitha.streamlit.app/
+
+Use these steps to redeploy or to deploy your own copy. Menu names may differ slightly.
 
 1. Push this repository to GitHub (include `data/`, `models/`, `docs/sops/` and `requirements.txt`).
 2. Go to https://share.streamlit.io and sign in with GitHub.

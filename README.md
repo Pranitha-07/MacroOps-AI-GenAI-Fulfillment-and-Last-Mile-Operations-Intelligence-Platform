@@ -2,6 +2,8 @@
 
 GenAI-powered fulfillment and last-mile operations intelligence for quick-commerce and e-commerce teams. MVP built on synthetic data.
 
+**Live app:** https://macroops-ai-pranitha.streamlit.app/
+
 ## Business problem
 Operations teams find out about late orders, stock mismatches and staff backlogs after the damage is done, and spend time digging through separate files and SOP documents. MacroOps AI puts detection, explanation, risk estimation and recommended actions in one place, with a person approving every action.
 

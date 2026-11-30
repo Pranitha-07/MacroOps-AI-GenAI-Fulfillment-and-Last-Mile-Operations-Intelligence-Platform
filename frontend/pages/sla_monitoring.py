@@ -27,10 +27,12 @@ st.subheader("Late orders")
 min_delay = st.slider("Minimum delay (minutes)", 0, 30, 10)
 orders = kpi.delivered(data["orders"])
 late = orders[(orders["sla_breached"] == 1) & (orders["delivery_delay_minutes"] >= min_delay)]
-st.caption(f"{len(late):,} orders match. Showing the 500 with the longest delay.")
+shown = late.nlargest(500, "delivery_delay_minutes")  # keep the table small and fast
+# Count what is really on screen, which can be fewer than 500.
+st.caption(f"Showing {len(shown):,} of {len(late):,} late orders (longest delay first).")
 columns = ["order_id", "store_id", "order_time", "promised_time", "actual_delivery_time",
            "delivery_delay_minutes", "item_count", "order_value"]
-st.dataframe(late.nlargest(500, "delivery_delay_minutes")[columns], hide_index=True, width="stretch")
+st.dataframe(shown[columns], hide_index=True, width="stretch")
 
 st.subheader("What is more common in late orders?")
 if data["fulfillment"].empty:
