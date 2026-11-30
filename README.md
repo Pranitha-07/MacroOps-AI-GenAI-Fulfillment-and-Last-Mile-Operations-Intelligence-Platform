@@ -65,12 +65,52 @@ python -m backend.eval          # regenerate the GenAI evaluation
 Optional Gemini rewording: set the `GEMINI_API_KEY` environment variable before starting (see `.env.example`). When set, your question and the retrieved context are sent to Google.
 
 ## Screenshots
-_To be added: save images in `docs/screenshots/` and link them here._
+All screenshots show synthetic data. Some are taken with a store filter applied.
 
-- Operations Dashboard: _placeholder_
-- Exception Management: _placeholder_
-- AI Operations Copilot: _placeholder_
-- Predictive Intelligence: _placeholder_
+### Operations Dashboard
+![All KPI cards with the sidebar filters](docs/screenshots/Main_Dashboard.png)
+*KPI cards for all 100,000 orders, with page navigation and filters.*
+
+![KPI cards and daily charts for a filtered view](docs/screenshots/Dashboard.png)
+*KPI cards and daily charts for a filtered selection of 2,023 orders.*
+
+![Daily trends and store ranking](docs/screenshots/Dashboard2.png)
+*Daily order volume, daily breach rate and store ranking for the filtered stores.*
+
+### SLA Monitoring
+![Breach rate by hour, weekday and store](docs/screenshots/SLA.png)
+*Breach rate by order hour, weekday and store.*
+
+![Late orders table](docs/screenshots/SLA2.png)
+*Late orders above a chosen minimum delay.*
+
+### Exception Management
+![Exception list filtered to high severity](docs/screenshots/Exceptions.png)
+*Severity counts and the high-severity list with root cause and recommended action.*
+
+![Approval buttons and action history](docs/screenshots/Exceptions2.png)
+*Approval workflow and the logged history from Recommended to Resolved.*
+
+### Predictive Intelligence
+![SLA risk form and result](docs/screenshots/Predictive.png)
+*Risk estimate for a new order, with the model-weakness warning.*
+
+![Top factors and highest-risk orders](docs/screenshots/Predictive2.png)
+*Top factors for the estimate and the highest-risk recent orders.*
+
+### AI Operations Copilot
+![Suggested questions and an SOP answer](docs/screenshots/Copilot.png)
+*Suggested questions and the start of an SOP answer in rule-based mode.*
+
+![SOP procedure, escalation and sources](docs/screenshots/Copilot2.png)
+*Procedure, escalation steps, response time and sources.*
+
+### Frontline Assistant
+![Pending tasks for a store and role](docs/screenshots/Frontline.png)
+*Pending and completed tasks for pickers at one store.*
+
+![SOP question and answer](docs/screenshots/Frontline2.png)
+*A procedure question answered from the missing items SOP.*
 
 ## Results summary
 | Area | Result |
