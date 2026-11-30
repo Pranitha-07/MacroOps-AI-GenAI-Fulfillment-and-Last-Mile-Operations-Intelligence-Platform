@@ -235,11 +235,13 @@ def sop_answer(question):
     if not hits:
         return dict(reply(HELP), retrieved=[])
     best = hits[0]
-    text = f"From **{best['title']}**, section *{best['section']}*:\n\n{best['text']}"
-    # Add the same SOP's escalation section if it was not the top hit: users usually need it next.
-    for c in rag.load_chunks():
-        if c["source"] == best["source"] and "escalation" in c["section"].lower() and c["section"] != best["section"]:
-            text += f"\n\n**{c['section']}**\n\n{c['text']}"
+    # Show the matched section AND the same SOP's action and escalation sections, in document order:
+    # a user asking about a procedure needs the steps even if the "trigger" text matched best.
+    wanted = ("procedure", "action", "steps", "escalat")
+    sections = [c for c in rag.load_chunks() if c["source"] == best["source"]
+                and (c["section"] == best["section"] or any(w in c["section"].lower() for w in wanted))]
+    text = f"From **{best['title']}** (best match: *{best['section']}*)\n\n"
+    text += "\n\n".join(f"**{c['section']}**\n\n{c['text']}" for c in sections)
     sources = [f"{h['source']} > {h['section']} (score {h['score']})" for h in hits]
     return dict(reply(text, sources=sources), retrieved=hits)
 

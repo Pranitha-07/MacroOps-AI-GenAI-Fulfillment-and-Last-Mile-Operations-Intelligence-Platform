@@ -160,3 +160,19 @@ Read it in order: data → KPIs → exceptions → model → RAG → copilot →
 1. *Why Streamlit?* Fast to build in pure Python. For many users or fine-grained permissions I would use an API plus a web front end.
 2. *Is there authentication?* No. The approver's name is typed, not verified. That is a real limitation.
 3. *Why one colour in charts?* Each chart shows one series, so extra colours would carry no meaning.
+
+## tests/
+
+**Purpose.** Prove the logic works and stays working.
+
+**How it works.** `conftest.py` builds a tiny four-order dataset whose KPIs can be checked by hand. Other files test rules, workflow, model output, retrieval, routing and every page.
+
+**Key lines.**
+- `tmp_path`: workflow tests write to a temporary log, never the real one.
+- `monkeypatch` replaces the network call, so the LLM guard is tested without a key.
+- `AppTest` runs a Streamlit page without a browser.
+
+**Interview Q&A.**
+1. *Why tiny hand-made data?* You know the right answer independently of the code.
+2. *What is not covered?* Visual layout, load, concurrent writes and a live Gemini call.
+3. *Did testing find a real bug?* Yes: the discrepancy question showed the scope section without the procedure steps.
