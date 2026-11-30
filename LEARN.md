@@ -142,3 +142,21 @@ Read it in order: data → KPIs → exceptions → model → RAG → copilot →
 1. *Why "proxy" metrics?* They check numbers and sources automatically; no human judged helpfulness.
 2. *Why is groundedness so high?* Rule-based answers copy from data and documents, so it is expected by design.
 3. *How would you improve the test?* Questions written by real users, plus human rating.
+
+## frontend/ (app.py, ui.py, pages/)
+
+**Purpose.** The Streamlit interface. It only displays; all logic stays in `backend/`.
+
+**How it works.** `app.py` sets up navigation and sidebar filters, then runs the chosen page. `ui.py` holds cached loaders and chart helpers.
+
+**Key lines.**
+- `sys.path.insert(0, ...)`: lets pages import `backend`.
+- `@st.cache_data`: Streamlit reruns the script on every click, so heavy work must be cached.
+- `st.session_state`: keeps filters, chat history and the success message between reruns.
+- `st.rerun()` after an action refreshes the status table.
+- Workflow buttons are `disabled` unless they are the next step.
+
+**Interview Q&A.**
+1. *Why Streamlit?* Fast to build in pure Python. For many users or fine-grained permissions I would use an API plus a web front end.
+2. *Is there authentication?* No. The approver's name is typed, not verified. That is a real limitation.
+3. *Why one colour in charts?* Each chart shows one series, so extra colours would carry no meaning.
