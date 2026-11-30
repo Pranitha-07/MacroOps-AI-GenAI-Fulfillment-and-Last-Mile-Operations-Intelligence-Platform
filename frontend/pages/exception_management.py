@@ -30,8 +30,9 @@ for name, chosen in (("type", kinds), ("severity", levels), ("status", statuses)
     if chosen:
         view = view[view[name].isin(chosen)]
 
-st.caption(f"{len(view):,} exceptions. Showing the first 200.")
-shown = view.head(200)
+shown = view.head(200)  # a longer table is slow and nobody reads it
+# Count what is really on screen, which can be fewer than 200.
+st.caption(f"Showing {len(shown):,} of {len(view):,} exceptions.")
 st.dataframe(shown.drop(columns="exception_id"), hide_index=True, width="stretch")
 
 if not shown.empty:
