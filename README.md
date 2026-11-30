@@ -21,17 +21,18 @@ Operations teams find out about late orders, stock mismatches and staff backlogs
 ## Architecture
 ```mermaid
 flowchart LR
-  CSV[data/*.csv] --> DL[data_loader]
-  DL --> KPI[kpi]
-  DL --> EX[exceptions]
-  DL --> ML[sla_model]
-  SOP[docs/sops/*.md] --> RAG[rag TF-IDF]
-  KPI --> CP[copilot]
+  CSV["data/*.csv"] --> DL["data_loader"]
+  DL --> KPI["kpi"]
+  DL --> EX["exceptions"]
+  DL --> ML["sla_model"]
+  SOP["docs/sops/*.md"] --> RAG["rag TF-IDF"]
+  KPI --> CP["copilot"]
   EX --> CP
   RAG --> CP
-  CP -. optional, key set .-> LLM[Gemini]
-  KPI --> UI[Streamlit frontend]
-  EX <--> LOG[(exception_log.csv)]
+  CP -->|"optional, if key set"| LLM["Gemini"]
+  KPI --> UI["Streamlit frontend"]
+  EX --> LOG["exception_log.csv"]
+  LOG --> EX
   EX --> UI
   ML --> UI
   CP --> UI
